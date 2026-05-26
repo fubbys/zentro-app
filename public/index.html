@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Chat App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #1e1f22;
+      color: white;
+    }
+
+    .app {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* SOL BAR */
+    .servers {
+      width: 70px;
+      background: #111214;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 10px;
+    }
+
+    .server {
+      width: 45px;
+      height: 45px;
+      background: #2b2d31;
+      margin: 10px 0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* CHANNELS */
+    .channels {
+      width: 200px;
+      background: #2b2d31;
+      padding: 10px;
+    }
+
+    .channel {
+      padding: 8px;
+      margin-top: 5px;
+      background: #1e1f22;
+      border-radius: 5px;
+    }
+
+    /* CHAT */
+    .chat {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .msg {
+      background: #2b2d31;
+      padding: 8px;
+      margin-bottom: 5px;
+      border-radius: 5px;
+      width: fit-content;
+    }
+
+    .input-area {
+      display: flex;
+      padding: 10px;
+      background: #2b2d31;
+    }
+
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      outline: none;
+      border-radius: 5px;
+    }
+
+    button {
+      margin-left: 10px;
+      padding: 10px;
+      background: #5865f2;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <div class="servers">
+      <div class="server">D</div>
+      <div class="server">C</div>
+      <div class="server">🔥</div>
+    </div>
+
+    <div class="channels">
+      <h3># Genel</h3>
+      <div class="channel"># chat</div>
+      <div class="channel"># oyun</div>
+    </div>
+
+    <div class="chat">
+      <div class="messages" id="messages"></div>
+
+      <div class="input-area">
+        <input id="msgInput" placeholder="Mesaj yaz..." />
+        <button onclick="sendMessage()">Gönder</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const messages = document.getElementById("messages");
+    const input = document.getElementById("msgInput");
+
+    socket.on("chat message", (msg) => {
+      const div = document.createElement("div");
+      div.classList.add("msg");
+      div.innerText = msg;
+      messages.appendChild(div);
+    });
+
+    function sendMessage() {
+      if (!input.value) return;
+
+      socket.emit("chat message", input.value);
+      input.value = "";
+    }
+  </script>
+</body>
+</html>
